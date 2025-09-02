@@ -4,65 +4,104 @@
   <meta charset="UTF-8">
   <title>Quiz : Schémas de Lewis</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; }
+    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
     h1 { color: #2c3e50; }
-    .question { margin-bottom: 30px; }
+    .question { margin-bottom: 30px; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
     .question h2 { font-size: 18px; color: #34495e; }
-    .options label { display: block; margin: 5px 0; }
+    .options label { display: block; margin: 5px 0; cursor: pointer; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+    button { margin-top: 10px; padding: 6px 12px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
   </style>
 </head>
 <body>
   <h1>Quiz : Schémas de Lewis</h1>
 
-  <div class="question">
+  <div class="question" id="q1">
     <h2>1. Quel est le nombre total d’électrons de valence dans une molécule de H₂O ?</h2>
     <div class="options">
-      <label><input type="radio" name="q1"> A. 4</label>
-      <label><input type="radio" name="q1"> B. 10</label>
-      <label><input type="radio" name="q1"> C. 8</label>
-      <label><input type="radio" name="q1"> D. 6</label>
+      <label><input type="radio" name="q1" value="A"> A. 4</label>
+      <label><input type="radio" name="q1" value="B"> B. 10</label>
+      <label><input type="radio" name="q1" value="C"> C. 8</label>
+      <label><input type="radio" name="q1" value="D"> D. 6</label>
     </div>
+    <button onclick="checkAnswer('q1','C','L’atome d’oxygène a 6 électrons de valence, chaque hydrogène en a 1 → 6 + 1 + 1 = 8')">Valider</button>
+    <div class="feedback" id="feedback-q1"></div>
   </div>
 
-  <div class="question">
+  <div class="question" id="q2">
     <h2>2. Quel est le but principal d’un schéma de Lewis ?</h2>
     <div class="options">
-      <label><input type="radio" name="q2"> A. Calculer la masse molaire d’une molécule</label>
-      <label><input type="radio" name="q2"> B. Déterminer la polarité d’une molécule</label>
-      <label><input type="radio" name="q2"> C. Représenter les électrons de valence et les liaisons chimiques</label>
-      <label><input type="radio" name="q2"> D. Montrer les isotopes d’un atome</label>
+      <label><input type="radio" name="q2" value="A"> A. Calculer la masse molaire d’une molécule</label>
+      <label><input type="radio" name="q2" value="B"> B. Déterminer la polarité d’une molécule</label>
+      <label><input type="radio" name="q2" value="C"> C. Représenter les électrons de valence et les liaisons chimiques</label>
+      <label><input type="radio" name="q2" value="D"> D. Montrer les isotopes d’un atome</label>
     </div>
+    <button onclick="checkAnswer('q2','C','Le schéma de Lewis montre les électrons de valence et les liaisons chimiques.')">Valider</button>
+    <div class="feedback" id="feedback-q2"></div>
   </div>
 
-  <div class="question">
+  <div class="question" id="q3">
     <h2>3. Combien de doublets non liants possède l’atome d’oxygène dans H₂O ?</h2>
     <div class="options">
-      <label><input type="radio" name="q3"> A. 1</label>
-      <label><input type="radio" name="q3"> B. 0</label>
-      <label><input type="radio" name="q3"> C. 3</label>
-      <label><input type="radio" name="q3"> D. 2</label>
+      <label><input type="radio" name="q3" value="A"> A. 1</label>
+      <label><input type="radio" name="q3" value="B"> B. 0</label>
+      <label><input type="radio" name="q3" value="C"> C. 3</label>
+      <label><input type="radio" name="q3" value="D"> D. 2</label>
     </div>
+    <button onclick="checkAnswer('q3','D','L’oxygène forme deux liaisons avec les hydrogènes et conserve deux doublets non liants.')">Valider</button>
+    <div class="feedback" id="feedback-q3"></div>
   </div>
 
-  <div class="question">
+  <div class="question" id="q4">
     <h2>4. Quelle règle est généralement utilisée pour compléter les schémas de Lewis des éléments du second périodique ?</h2>
     <div class="options">
-      <label><input type="radio" name="q4"> A. La règle de l’électronégativité</label>
-      <label><input type="radio" name="q4"> B. La règle de l’orbital hybride</label>
-      <label><input type="radio" name="q4"> C. La règle de l’octet</label>
-      <label><input type="radio" name="q4"> D. La règle du duet</label>
+      <label><input type="radio" name="q4" value="A"> A. La règle de l’électronégativité</label>
+      <label><input type="radio" name="q4" value="B"> B. La règle de l’orbital hybride</label>
+      <label><input type="radio" name="q4" value="C"> C. La règle de l’octet</label>
+      <label><input type="radio" name="q4" value="D"> D. La règle du duet</label>
     </div>
+    <button onclick="checkAnswer('q4','C','Les éléments comme C, N, O cherchent à atteindre 8 électrons de valence.')">Valider</button>
+    <div class="feedback" id="feedback-q4"></div>
   </div>
 
-  <div class="question">
+  <div class="question" id="q5">
     <h2>5. Quel est le nombre de liaisons covalentes dans une molécule de CO₂ ?</h2>
     <div class="options">
-      <label><input type="radio" name="q5"> A. 4 liaisons simples</label>
-      <label><input type="radio" name="q5"> B. 2 liaisons simples</label>
-      <label><input type="radio" name="q5"> C. 2 liaisons doubles</label>
-      <label><input type="radio" name="q5"> D. 1 liaison double</label>
+      <label><input type="radio" name="q5" value="A"> A. 4 liaisons simples</label>
+      <label><input type="radio" name="q5" value="B"> B. 2 liaisons simples</label>
+      <label><input type="radio" name="q5" value="C"> C. 2 liaisons doubles</label>
+      <label><input type="radio" name="q5" value="D"> D. 1 liaison double</label>
     </div>
+    <button onclick="checkAnswer('q5','C','Le carbone forme deux liaisons doubles avec les deux atomes d’oxygène.')">Valider</button>
+    <div class="feedback" id="feedback-q5"></div>
   </div>
 
+  <script>
+    function checkAnswer(questionId, correctValue, explanation) {
+      const radios = document.getElementsByName(questionId);
+      let selected = null;
+      for (const radio of radios) {
+        if (radio.checked) {
+          selected = radio.value;
+          break;
+        }
+      }
+      const feedback = document.getElementById("feedback-" + questionId);
+      if (!selected) {
+        feedback.innerHTML = "⛔️ Veuillez sélectionner une réponse.";
+        feedback.className = "feedback incorrect";
+        return;
+      }
+      if (selected === correctValue) {
+        feedback.innerHTML = "✅ Bonne réponse !<br>" + explanation;
+        feedback.className = "feedback correct";
+      } else {
+        feedback.innerHTML = "❌ Mauvaise réponse.<br>" + explanation;
+        feedback.className = "feedback incorrect";
+      }
+    }
+  </script>
 </body>
 </html>
